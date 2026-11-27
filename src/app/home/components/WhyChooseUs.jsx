@@ -1,34 +1,38 @@
 import Image from 'next/image';
+import { BRAND_SHORT, COLLECTIVE_NAME } from '@/lib/seo';
 import styles from '../home.module.css';
 
 const PRINCIPLES = [
   {
     num: '01',
-    title: 'Variety',
-    desc: 'All types of chairs in one place – plastic, arm, dining, garden, office and kids.',
-    icon: '/images/trust/designs.webp',
+    title: 'Heritage',
+    desc: 'Every piece reflects Bonda tribal identity and generations of traditional beadwork artistry.',
+    icon: '/images/trust/heritage.png',
   },
   {
     num: '02',
-    title: 'Price',
-    desc: 'Affordable prices on every chair. Bulk orders for homes, shops and events welcome.',
-    icon: '/images/trust/valueformoney.webp',
+    title: 'Artisans',
+    desc: 'Handcrafted by skilled indigenous artisans using authentic techniques from Malkangiri, Odisha.',
+    icon: '/images/trust/artisans.png',
   },
   {
     num: '03',
-    title: 'Comfort',
-    desc: 'Sturdy, comfortable chairs built for everyday use, indoors and outdoors.',
-    icon: '/images/trust/quality.webp',
+    title: 'Livelihoods',
+    desc: 'Your purchase supports sustainable rural livelihoods and helps preserve tribal art forms.',
+    icon: '/images/trust/livelihoods.png',
   },
   {
     num: '04',
-    title: '5 Star Ratings',
-    desc: 'Rated 5 stars on Google by happy customers across Vasai, Virar and Nalasopara.',
-    icon: '/images/trust/rating.webp',
+    title: 'Uniqueness',
+    desc: 'Distinct, high-quality creations — crafted by tradition and made to be worn and cherished worldwide.',
+    icon: '/images/trust/uniqueness.png',
   },
 ];
 
-export default function WhyChooseUs({ title = 'WHY CHAIRDEKHO', subtitle = 'What we stand by' }) {
+export default function WhyChooseUs({
+  title = `WHY ${BRAND_SHORT.toUpperCase()}`,
+  subtitle = COLLECTIVE_NAME,
+}) {
   return (
     <section className={`${styles.section} ${styles.featuresSection}`}>
       <div className={styles.sectionHeader}>

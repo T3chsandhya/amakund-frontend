@@ -87,6 +87,43 @@
   margin: 0;
 }
 
+.heroBannerSimple {
+  --hero-h: auto;
+  min-height: clamp(200px, 22vw, 280px);
+  background: var(--section-alt-bg, #fcf9f6);
+  padding: clamp(48px, 8vw, 72px) var(--gutter-inline);
+}
+
+.heroBannerSimple .heroInner {
+  max-width: 720px;
+}
+
+.heroBannerSimple .heroTitle {
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .heroBannerSimple {
+    display: flex;
+    padding: clamp(40px, 10vw, 56px) var(--gutter-inline);
+  }
+
+  .heroBannerSimple .heroInner {
+    max-width: none;
+    padding: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroBannerSimple {
+    padding: clamp(44px, 12vw, 64px) var(--gutter-inline);
+  }
+
+  .heroBannerSimple .heroBg {
+    display: none;
+  }
+}
+
 /* Too narrow for images beside the text: stack the title on top, the two images side by side below. */
 @media (max-width: 900px) {
   .heroBanner {
@@ -128,8 +165,7 @@
   }
 }
 
-/* Mobile: blurred photo behind the text instead of the two chair cut-outs.
-   The chair images stay lazy so phones never download them while hidden. */
+/* Mobile: optional soft background behind hero text */
 @media (max-width: 768px) {
   .heroBanner {
     display: flex;
@@ -140,9 +176,7 @@
     display: block;
     position: absolute;
     inset: -12px;
-    background:
-      linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
-      url('/images/hero/chairhero-mobile.webp') center bottom / 100% auto no-repeat #ffffff;
+    background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.88));
     filter: blur(4px);
     pointer-events: none;
   }

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Armchair } from 'lucide-react';
+import { Gem } from 'lucide-react';
 import productService from '@/lib/services/products';
 import styles from './categoryMarquee.module.css';
 
@@ -187,7 +187,7 @@ export default function CategoryMarquee() {
                     {img ? (
                       <img src={img} alt="" className={styles.image} loading="lazy" draggable="false" />
                     ) : (
-                      <Armchair className={styles.fallback} strokeWidth={1.25} aria-hidden="true" />
+                      <Gem className={styles.fallback} strokeWidth={1.25} aria-hidden="true" />
                     )}
                   </span>
                   <span className={styles.caption}>

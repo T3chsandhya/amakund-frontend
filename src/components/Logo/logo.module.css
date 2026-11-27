@@ -1,8 +1,11 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  flex-shrink: 0;
-  line-height: 0;
+  gap: 0.5em;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.15;
   text-decoration: none;
   transition: opacity var(--transition-fast, 0.2s ease);
 }
@@ -11,31 +14,63 @@
   opacity: 0.88;
 }
 
+.onDark .wordmark {
+  color: #ffffff;
+}
+
 .image {
   display: block;
   height: var(--logo-h);
   width: auto;
-  aspect-ratio: 1355 / 842;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.wordmark {
+  font-family: var(--font-family-heading, system-ui, sans-serif);
+  font-size: var(--logo-text);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: var(--accent-hover, #4a2c17);
+  text-transform: uppercase;
+  max-width: var(--logo-text-max);
 }
 
 .sm {
-  --logo-h: 40px;
+  --logo-h: 32px;
+  --logo-text: 0.625rem;
+  --logo-text-max: 11rem;
 }
 
 .md {
-  --logo-h: clamp(44px, 3.4vw, 52px);
+  --logo-h: clamp(36px, 3vw, 44px);
+  --logo-text: clamp(0.5625rem, 1.1vw, 0.8125rem);
+  --logo-text-max: min(14rem, 42vw);
 }
 
 .lg {
-  --logo-h: clamp(64px, 5vw, 80px);
+  --logo-h: clamp(44px, 4vw, 56px);
+  --logo-text: clamp(0.6875rem, 1.4vw, 0.9375rem);
+  --logo-text-max: 18rem;
 }
 
 @media (max-width: 768px) {
   .md {
-    --logo-h: 40px;
+    --logo-h: 34px;
+    --logo-text: 0.5rem;
+    --logo-text-max: 9.5rem;
   }
 
   .lg {
-    --logo-h: 60px;
+    --logo-h: 40px;
+    --logo-text: 0.5625rem;
+    --logo-text-max: 12rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .md {
+    --logo-text-max: 16rem;
   }
 }

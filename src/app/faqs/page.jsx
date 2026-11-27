@@ -33,7 +33,7 @@ const faqGroups = [
         a: 'No. Shipping is free on every order, prepaid or Cash on Delivery, with no minimum order value.',
       },
       {
-        q: 'Where should I come to buy chairs offline?',
+        q: 'Where can I visit your shop in person?',
         a: (
           <>
             Come to our shop at {CONTACT.address}.{' '}
@@ -75,7 +75,7 @@ const faqGroups = [
     items: [
       {
         q: 'What is your return policy?',
-        a: 'You can request a return within 7 days of delivery. The chair must be unused, free of scratches, cracks or stains, and returned in its original packaging. Products bought in a clearance or final sale cannot be returned. Received a damaged or wrong item? Contact us within 48 hours of delivery for a free replacement or full refund.',
+        a: 'You can request a return within 7 days of delivery. The item must be unused, undamaged, and returned in its original packaging. Products bought in a clearance or final sale cannot be returned. Received a damaged or wrong item? Contact us within 48 hours of delivery for a free replacement or full refund.',
       },
       {
         q: 'How do I initiate a return?',
@@ -87,32 +87,32 @@ const faqGroups = [
       },
       {
         q: 'Can I exchange a product instead of returning it?',
-        a: 'Yes. Within the 7-day return window you can exchange for a different colour or model of chair, subject to stock availability. Contact our support team to start an exchange. If the chair you want is unavailable, we will refund you instead.',
+        a: 'Yes. Within the 7-day return window you can exchange for a different design or size, subject to stock availability. Contact our support team to start an exchange. If the item you want is unavailable, we will refund you instead.',
       },
     ],
   },
   {
-    group: 'Chairs & Care',
+    group: 'Products & Care',
     items: [
       {
-        q: 'What types of chairs do you sell?',
-        a: 'All types of chairs – plastic chairs, arm chairs, armless chairs, dining chairs, garden and outdoor chairs, office chairs, kids chairs and stools – at affordable prices.',
+        q: 'What do you sell?',
+        a: 'Handcrafted Bonda tribal beadwork and related accessories — necklaces, bracelets, earrings, and other artisan-made pieces from Malkangiri, Odisha.',
       },
       {
-        q: 'Do you deliver in Vasai, Virar and Nalasopara?',
-        a: 'Yes. We are based in Nalasopara West and deliver quickly across Vasai, Virar, Nalasopara, Naigaon and nearby areas. We also ship to other serviceable pin codes across India.',
+        q: 'Do you deliver across India?',
+        a: 'Yes. We ship to serviceable pin codes across India from Malkangiri, Odisha. Enter your pin code at checkout for delivery estimates.',
       },
       {
-        q: 'Do you take bulk orders for shops, offices or events?',
-        a: `Yes. For bulk quantities of chairs for shops, offices, restaurants, function halls or events, call or WhatsApp us on ${CONTACT.phone} for special rates.`,
+        q: 'Do you accept bulk or wholesale orders?',
+        a: `Yes. For bulk orders for retailers, events, or institutions, call or WhatsApp us on ${CONTACT.phone} or email ${CONTACT.email}.`,
       },
       {
-        q: 'Are your chairs good quality?',
-        a: 'Yes. Every chair sold on ChairDekho is checked for strength, finish and comfort, and sourced directly from trusted manufacturers. We stand behind the quality of every chair we sell.',
+        q: 'Are products handmade?',
+        a: 'Yes. Each piece is crafted by skilled Bonda artisans using traditional techniques. Slight variations in colour and pattern are natural and reflect authentic handwork.',
       },
       {
-        q: 'How should I care for my chairs?',
-        a: 'Wipe plastic chairs with a damp cloth and mild soap, and avoid sharp objects and long exposure to strong heat. For office chairs, check the screws and wheels from time to time. Care instructions are also provided on each product page.',
+        q: 'How should I care for bead jewellery?',
+        a: 'Store in a dry place, avoid prolonged water exposure and harsh chemicals, and wipe gently with a soft cloth. Detailed care notes are on each product page where applicable.',
       },
     ],
   },
@@ -147,6 +147,7 @@ export default function FAQsPage() {
     <div className={styles.container}>
       <Header />
       <PageHeroBanner
+        variant="simple"
         title="Frequently Asked Questions"
         subtitle="Have questions? Here are quick answers to the most common inquiries about orders, payments, and more."
       />

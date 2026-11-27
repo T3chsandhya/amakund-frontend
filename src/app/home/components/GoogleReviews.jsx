@@ -71,8 +71,8 @@ export default async function GoogleReviews() {
             </>
           ) : (
             <p className={styles.basedOn}>
-              Your review helps other families and businesses in Vasai-Virar find the right
-              chairs.
+              Your review helps others discover authentic Bonda beadwork and support our artisans in
+              Malkangiri.
             </p>
           )}
           <div className={styles.actions}>

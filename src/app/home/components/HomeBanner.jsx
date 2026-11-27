@@ -1,4 +1,4 @@
-import { fetchApi } from '@/lib/seo';
+import { COLLECTIVE_NAME, HOME_TITLE, fetchApi } from '@/lib/seo';
 import { resolveBannerUrl } from '@/lib/banners';
 import BannerSlider from './BannerSlider';
 import styles from './banner.module.css';
@@ -11,7 +11,7 @@ async function getSlides(device) {
     .map((slide) => ({
       id: slide.id,
       src: resolveBannerUrl(slide.image_url),
-      alt: slide.title || 'ChairDekho – chairs in Vasai Virar',
+      alt: slide.title || `${COLLECTIVE_NAME} – tribal beadwork from Odisha`,
       href: slide.link_url || '',
     }));
 }
@@ -25,7 +25,7 @@ export default async function HomeBanner() {
   return (
     <section className={styles.banner} aria-labelledby="home-banner-heading">
       <h1 id="home-banner-heading" className={styles.srOnly}>
-        ChairDekho – All Types of Chairs at Affordable Prices in Vasai Virar
+        {HOME_TITLE}
       </h1>
       <div className={styles.desktopOnly}>
         <BannerSlider slides={desktopSlides} device="desktop" />

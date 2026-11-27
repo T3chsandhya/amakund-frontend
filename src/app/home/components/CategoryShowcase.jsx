@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Armchair, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Gem, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import productService from '@/lib/services/products';
 import styles from '../home.module.css';
 import railStyles from './categoryRail.module.css';
@@ -86,9 +86,9 @@ export default function CategoryShowcase() {
   return (
     <section className={`${styles.section} ${styles.categorySection}`}>
       <div className={styles.sectionHeader}>
-        <h2 className={styles.sectionTitle}>SHOP CHAIRS BY TYPE</h2>
+        <h2 className={styles.sectionTitle}>SHOP BY COLLECTION</h2>
         <div className={styles.sectionTitleRow}>
-          <p className={styles.sectionSubtitle}>The right chair for every space</p>
+          <p className={styles.sectionSubtitle}>Discover Bonda beadwork & tribal handicrafts</p>
           <Link href="/shop" className={styles.sectionLink}>
             View All <ArrowRight size={16} />
           </Link>
@@ -125,7 +125,7 @@ export default function CategoryShowcase() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={img} alt="" className={railStyles.image} loading="lazy" />
                         ) : (
-                          <Armchair className={railStyles.fallbackIcon} strokeWidth={1.25} />
+                          <Gem className={railStyles.fallbackIcon} strokeWidth={1.25} />
                         )}
                       </span>
                       <span className={railStyles.name}>{cat.name}</span>

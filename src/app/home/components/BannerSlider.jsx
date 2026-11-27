@@ -106,9 +106,9 @@ export default function BannerSlider({ slides, device }) {
                   width={size.width}
                   height={size.height}
                   className={styles.slideImage}
-                  loading="lazy"
+                  loading={i === 0 ? 'eager' : 'lazy'}
                   decoding="async"
-                  fetchpriority={i === 0 ? 'high' : 'low'}
+                  fetchPriority={i === 0 ? 'high' : 'low'}
                   draggable={false}
                 />
               </SlideLink>

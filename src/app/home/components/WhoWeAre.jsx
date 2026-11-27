@@ -1,84 +1,138 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Phone } from 'lucide-react';
-import { CONTACT } from '@/lib/seo';
-import styles from '../home.module.css';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import { BRAND_SHORT, COLLECTIVE_NAME, HOME_DESCRIPTION_LONG } from '@/lib/seo';
+import productService from '@/lib/services/products';
+import homeStyles from '../home.module.css';
+import mosaicStyles from './whoWeAreMosaic.module.css';
 
-const PHONE_HREF = `tel:${CONTACT.phone.replace(/\s+/g, '')}`;
+const TILE_SLOTS = ['tileA', 'tileB', 'tileC', 'tileD'];
+
+const resolveImageUrl = (url) => {
+  if (!url) return null;
+  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+  return `${baseUrl}${url.startsWith('/') ? '' : '/'}${url}`;
+};
+
+function pickRandomCategories(list, count = 4) {
+  const eligible = list.filter(
+    (c) => c?.is_active !== false && !c?.is_reels && c?.image_url
+  );
+  const shuffled = [...eligible].sort(() => Math.random() - 0.5);
+  const picked = shuffled.slice(0, count);
+  while (picked.length < count) {
+    picked.push(null);
+  }
+  return picked;
+}
 
 export default function WhoWeAre() {
-  const videoRef = useRef(null);
+  const [tiles, setTiles] = useState([]);
 
-  // Only download/play the (large) clip while it is on screen
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || typeof IntersectionObserver === 'undefined') return undefined;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!reduceMotion) video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.35 }
-    );
-    observer.observe(video);
-    return () => observer.disconnect();
+    let mounted = true;
+    productService
+      .getCategories()
+      .then((data) => {
+        if (!mounted || !Array.isArray(data)) return;
+        setTiles(pickRandomCategories(data, 4));
+      })
+      .catch(() => {
+        if (mounted) setTiles([null, null, null, null]);
+      });
+    return () => {
+      mounted = false;
+    };
   }, []);
 
+  const hasMosaic = tiles.length > 0;
+
+  const mosaic = useMemo(
+    () =>
+      TILE_SLOTS.map((slot, index) => ({
+        slot,
+        category: tiles[index] || null,
+      })),
+    [tiles]
+  );
+
   return (
-    <section className={`${styles.section} ${styles.aboutSection}`}>
-      <div className={styles.aboutGrid}>
-        <div className={styles.aboutVideoFrame}>
-          <video
-            ref={videoRef}
-            className={styles.aboutVideo}
-            src="/assets/intro.mp4"
-            poster="/assets/intro-poster.jpg"
-            muted
-            loop
-            playsInline
-            controls
-            preload="none"
-            aria-label="A look inside the ChairDekho chair shop in Nalasopara West"
-          />
+    <section className={`${homeStyles.section} ${homeStyles.aboutSection}`}>
+      <div className={homeStyles.aboutGrid}>
+        <div className={homeStyles.aboutMosaicFrame}>
+          {!hasMosaic ? (
+            <div className={mosaicStyles.placeholder} aria-hidden="true" />
+          ) : (
+            <div className={mosaicStyles.mosaic} aria-label="Bonda beadwork categories">
+              <div className={mosaicStyles.gridLines} aria-hidden="true">
+                <span className={mosaicStyles.lineH1} />
+                <span className={mosaicStyles.lineH2} />
+                <span className={mosaicStyles.lineV1} />
+                <span className={mosaicStyles.lineV2} />
+              </div>
+
+              {mosaic.map(({ slot, category }) => {
+                const img = category ? resolveImageUrl(category.image_url) : null;
+                const href = category?.slug
+                  ? `/shop?category=${encodeURIComponent(category.slug)}`
+                  : '/shop';
+                return (
+                  <div
+                    key={slot}
+                    className={`${mosaicStyles.tile} ${mosaicStyles[slot]}`}
+                  >
+                    <Link href={href} className={mosaicStyles.tileLink}>
+                      {img ? (
+                        <img
+                          src={img}
+                          alt={category?.name ? `${category.name} category` : ''}
+                          className={mosaicStyles.tileImg}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className={mosaicStyles.tileFallback}>
+                          {category?.name || 'Shop'}
+                        </span>
+                      )}
+                    </Link>
+                  </div>
+                );
+              })}
+
+              <div className={mosaicStyles.logoWrap}>
+                <Image
+                  src="/assets/logo.png"
+                  alt=""
+                  width={120}
+                  height={120}
+                  className={mosaicStyles.logoImg}
+                  unoptimized
+                />
+              </div>
+            </div>
+          )}
         </div>
 
-        <div className={styles.aboutContent}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>WHO WE ARE</h2>
-            <p className={styles.sectionSubtitle}>
-              The biggest chair wholesale shop in Vasai - Virar
-            </p>
+        <div className={homeStyles.aboutContent}>
+          <div className={homeStyles.sectionHeader}>
+            <h2 className={homeStyles.sectionTitle}>WHO WE ARE</h2>
+            <p className={homeStyles.sectionSubtitle}>{COLLECTIVE_NAME}</p>
           </div>
 
-          <p className={styles.aboutText}>
-            ChairDekho gives you all types of chairs under one roof – regular plastic chairs,
-            arm and armless chairs, stacking chairs, dining sets, stools, tables and kids’
-            chairs, for indoors and outdoors.
-          </p>
-          <p className={styles.aboutText}>
-            Furnishing a home, housing society, office, shop or event? We supply single pieces
-            and bulk orders at wholesale prices, with durable, quality-checked chairs from
-            trusted brands like Prime.
-          </p>
-          <p className={styles.aboutText}>
-            Visit us near Umadevi Mandir, Nalasopara West, or order online for quick delivery
-            across Vasai, Virar and Nalasopara.
+          <p className={homeStyles.aboutText}>{HOME_DESCRIPTION_LONG}</p>
+          <p className={homeStyles.aboutText}>
+            Based in Khairput, Malkangiri, {BRAND_SHORT} connects indigenous craftsmanship with
+            the modern marketplace — online and at our shop on Main Road, in front of Medical.
           </p>
 
-          <div className={styles.aboutActions}>
-            <Link href="/shop" className={`${styles.aboutBtn} ${styles.aboutBtnPrimary}`}>
+          <div className={homeStyles.aboutActions}>
+            <Link href="/shop" className={`${homeStyles.aboutBtn} ${homeStyles.aboutBtnPrimary}`}>
               Shop Now <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <a href={PHONE_HREF} className={`${styles.aboutBtn} ${styles.aboutBtnSecondary}`}>
-              <Phone size={16} aria-hidden="true" /> Call Now
-            </a>
           </div>
         </div>
       </div>

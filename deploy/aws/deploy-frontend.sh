@@ -2,7 +2,7 @@
 # Run on EC2 after git pull (also called from GitHub Actions). Requires .env.production on server.
 set -euo pipefail
 
-APP_DIR="${CHAIRDEKHO_FRONTEND_DIR:-/srv/chairdekho/chairdekho-frontend}"
+APP_DIR="${AMAKUND_FRONTEND_DIR:-/srv/amakund/amakund-frontend}"
 cd "$APP_DIR"
 
 git fetch origin main
@@ -29,9 +29,9 @@ export NODE_ENV=production
 npm run build
 
 if command -v systemctl >/dev/null 2>&1; then
-  sudo systemctl restart chairdekho-frontend
+  sudo systemctl restart amakund-frontend
 else
   echo "systemctl not found — run: PORT=3101 npm run start"
 fi
 
-echo "ChairDekho frontend deploy done at $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+echo "Amakund frontend deploy done at $(date -u +"%Y-%m-%dT%H:%M:%SZ")"

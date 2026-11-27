@@ -76,8 +76,6 @@ export default function EditProductPage() {
   const [imagePreviews, setImagePreviews] = useState([]);
   const [dragActive, setDragActive] = useState(false);
   const [colors, setColors] = useState([]);
-  const [siblingIds, setSiblingIds] = useState([]);
-  const [allProducts, setAllProducts] = useState([]);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [optionLibrary, setOptionLibrary] = useState(null); // { vIndex, oIndex }
 
@@ -88,20 +86,15 @@ export default function EditProductPage() {
     const load = async () => {
       try {
         setLoading(true);
-        const [cats, fields, product, productList] = await Promise.all([
+        const [cats, fields, product] = await Promise.all([
           adminService.getCategories(),
           adminService.getMetafieldDefinitions(),
           adminService.getAdminProduct(productId),
-          adminService.getAdminProducts({ limit: 100 }),
         ]);
         if (!mounted) return;
 
         const catList = Array.isArray(cats) ? cats.filter((c) => !c.is_reels) : [];
         setCategories(catList);
-        setAllProducts(
-          Array.isArray(productList?.products) ? productList.products : []
-        );
-
         const defs = Array.isArray(fields)
           ? fields.filter((f) => f.is_active !== false)
           : [];
@@ -142,14 +135,6 @@ export default function EditProductPage() {
               }))
             : []
         );
-        setSiblingIds(
-          Array.isArray(product.color_siblings)
-            ? product.color_siblings
-                .filter((s) => String(s.id) !== String(product.id))
-                .map((s) => String(s.id))
-            : []
-        );
-
         const mf = {};
         defs.forEach((d) => {
           mf[d.key] = product.metafields?.[d.key] || '';
@@ -390,7 +375,6 @@ export default function EditProductPage() {
           name: (c.name || '').trim() || c.hex,
           hex: c.hex,
         })),
-      color_sibling_ids: siblingIds.map((id) => Number(id)),
       seo_title: seoTitle.trim(),
       seo_description: seoDescription.trim(),
     };
@@ -1056,14 +1040,7 @@ export default function EditProductPage() {
             </div>
           </section>
 
-          <ProductColorEditor
-            colors={colors}
-            onChangeColors={setColors}
-            siblingIds={siblingIds}
-            onChangeSiblingIds={setSiblingIds}
-            allProducts={allProducts}
-            currentProductId={productId}
-          />
+          <ProductColorEditor colors={colors} onChangeColors={setColors} />
 
           <section className={styles.formSection}>
             <h2 className={styles.sectionTitle}>Product Status</h2>

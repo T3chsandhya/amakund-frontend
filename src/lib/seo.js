@@ -1,56 +1,71 @@
 import { ASSETS } from '@/lib/assets';
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://chairdekho.in').replace(
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(
   /\/+$/,
   ''
 );
-export const BRAND = 'ChairDekho';
-export const INSTAGRAM_URL = 'https://www.instagram.com/chairdekho/';
-export const SOCIAL_LINKS = [INSTAGRAM_URL];
+export const BRAND =
+  process.env.NEXT_PUBLIC_SITE_NAME || 'Amakund Producer Company Limited';
+export const BRAND_SHORT = 'Amakund';
+export const COLLECTIVE_NAME = 'Bonda Beadworks Collective';
+/** Marketplace listing slug (reference for ONDC / partner storefronts). */
+export const SHOP_LISTING_SLUG = 'amakund-poducer-company-limited-c594facf';
+
+export const INSTAGRAM_URL = (process.env.NEXT_PUBLIC_INSTAGRAM_URL || '').trim();
+export const SOCIAL_LINKS = [INSTAGRAM_URL].filter(Boolean);
+
 export const CONTACT = {
-  phone: '+91 96991 64131',
-  phoneIntl: '+91-96991-64131',
-  whatsapp: '919699164131',
-  email: 'brjangu29@gmail.com',
-  street: 'Umadevi Mandir, Umrale, Samel Pada',
-  locality: 'Nalasopara West, Vasai-Virar',
-  region: 'Maharashtra',
-  postalCode: '401203',
-  address: 'Umadevi Mandir, Umrale, Samel Pada, Nalasopara West, Vasai-Virar, Maharashtra 401203',
-  mapsUrl: 'https://maps.app.goo.gl/U9bcHmccejspLza47',
-  gstin: '27AQEPR1415Q1ZF',
+  phone: '+91 94387 14921',
+  phoneIntl: '+91-94387-14921',
+  whatsapp: '919438714921',
+  email: 'amakundproducerorganisation@gmail.com',
+  street: 'In front of Medical, Main Road Khairput',
+  locality: 'Malkangiri',
+  region: 'Odisha',
+  postalCode: '764046',
+  address:
+    'AMAKUND PRODUCER COMPANY LIMITED, In front of Medical, Main Road Khairput, Malkangiri, Odisha 764046',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=AMAKUND+PRODUCER+COMPANY+LIMITED+Khairput+Malkangiri+764046',
+  gstin: '',
 };
-export const SERVICE_AREAS = ['Vasai', 'Virar', 'Nalasopara', 'Naigaon', 'Bhayandar', 'Mira Road'];
-export const HOME_TITLE = 'All Types of Chairs at Affordable Prices in Vasai Virar | ChairDekho';
+
+export const SERVICE_AREAS = ['Malkangiri', 'Odisha', 'India'];
+
+export const HOME_DESCRIPTION_LONG =
+  'Amakund Producer Organisation proudly presents Bonda Beadworks Collective, where every handcrafted creation reflects the rich heritage, identity, and timeless artistry of the Bonda tribal community. Crafted by skilled artisans using authentic traditional techniques, each piece carries generations of cultural legacy while embracing contemporary appeal. By bringing indigenous craftsmanship directly to your doorstep, we connect age-old traditions with the modern marketplace. Every purchase helps preserve tribal art forms, supports sustainable rural livelihoods and empowers indigenous artisans to share their exceptional craftsmanship with the world, offering you unique, high-quality products that are truly crafted by tradition and worn by the world.';
+
+export const HOME_TITLE = `Bonda Beadworks & Tribal Handicrafts Online | ${BRAND_SHORT}`;
 export const HOME_DESCRIPTION =
-  'All types of chairs available – plastic, arm, armless, dining, garden, office & kids chairs. Buy now at affordable prices in Vasai, Virar & Nalasopara.';
+  'Shop authentic Bonda tribal beadwork and handcrafted jewellery from Amakund Producer Company Limited in Malkangiri, Odisha. Preserve heritage and support artisan livelihoods.';
+
 export const SITE_KEYWORDS = [
-  'chairs in Vasai',
-  'chairs in Virar',
-  'chair shop in Vasai Virar',
-  'chair shop in Nalasopara',
-  'buy chairs online',
-  'affordable chairs',
-  'chairs at best price',
-  'plastic chairs',
-  'plastic chair price',
-  'arm chairs',
-  'armless chairs',
-  'dining chairs',
-  'garden chairs',
-  'office chairs',
-  'kids chairs',
-  'plastic stools',
-  'chairs near me',
-  'ChairDekho',
+  'Bonda beadwork',
+  'Bonda tribal jewellery',
+  'tribal handicrafts Odisha',
+  'handcrafted bead jewellery',
+  'indigenous artisans India',
+  'Malkangiri handicrafts',
+  'Amakund Producer Company',
+  'Bonda Beadworks Collective',
+  'tribal art online',
+  'ethical handmade jewellery',
+  'Odisha tribal crafts',
+  'buy beadwork online India',
+  BRAND_SHORT,
+  COLLECTIVE_NAME,
 ];
 
+const defaultOgImageUrl = ASSETS.ogImage.startsWith('http')
+  ? ASSETS.ogImage
+  : `${SITE_URL}${ASSETS.ogImage.startsWith('/') ? '' : '/'}${ASSETS.ogImage}`;
+
 export const DEFAULT_OG_IMAGE = {
-  url: ASSETS.ogImage,
-  width: 1734,
-  height: 907,
-  type: 'image/webp',
-  alt: BRAND,
+  url: defaultOgImageUrl,
+  width: 512,
+  height: 512,
+  type: 'image/png',
+  alt: `${COLLECTIVE_NAME} – ${BRAND_SHORT}`,
 };
 
 const TITLE_MAX = 65;
@@ -103,24 +118,22 @@ export const truncate = (text, max) => {
   return `${atWord.replace(/[\s,.;:–—-]+$/, '')}…`;
 };
 
-/** Drops the "| CHAIRDEKHO" style suffix admins add to product names. */
+/** Drops store-name suffixes admins add to product titles. */
 export const cleanProductName = (name) =>
   String(name || '')
     .replace(/\s*[|–—-]\s*chair\s*dekho(\.com)?\s*$/i, '')
+    .replace(/\s*[|–—-]\s*amakund(\s*producer(\s*company)?(\s*limited)?)?\s*$/i, '')
     .replace(/\s+/g, ' ')
     .trim();
 
 const PRODUCT_TYPES = [
-  { key: 'office chair', label: 'office chair', plural: 'office chairs', re: /office|revolving|executive|ergonomic|computer|study/i },
-  { key: 'kids chair', label: 'kids chair', plural: 'kids chairs', re: /\bkids?\b|child|baby/i },
-  { key: 'garden chair', label: 'garden chair', plural: 'garden chairs', re: /garden|outdoor|patio|lawn|balcony/i },
-  { key: 'dining chair', label: 'dining chair', plural: 'dining chairs', re: /dining|cafe|restaurant/i },
-  { key: 'armless chair', label: 'armless chair', plural: 'armless chairs', re: /armless|without\s+arms?/i },
-  { key: 'arm chair', label: 'arm chair', plural: 'arm chairs', re: /arm\s*chair|with\s+arms?/i },
-  { key: 'stool', label: 'stool', plural: 'stools', re: /\bstools?\b/i },
-  { key: 'table', label: 'table', plural: 'tables', re: /\btables?\b/i },
-  { key: 'plastic chair', label: 'plastic chair', plural: 'plastic chairs', re: /plastic|moulded|molded|monobloc/i },
-  { key: 'chair', label: 'chair', plural: 'chairs', re: /\bchairs?\b/i },
+  { key: 'necklace', label: 'necklace', plural: 'necklaces', re: /necklace|mala|garland/i },
+  { key: 'bracelet', label: 'bracelet', plural: 'bracelets', re: /bracelet|bangle|wristband/i },
+  { key: 'earring', label: 'earring', plural: 'earrings', re: /earring|jhumka|hoop/i },
+  { key: 'beadwork', label: 'beadwork piece', plural: 'beadwork pieces', re: /bead|beadwork/i },
+  { key: 'accessory', label: 'accessory', plural: 'accessories', re: /accessory|hairpin|anklet|ring/i },
+  { key: 'handicraft', label: 'handicraft', plural: 'handicrafts', re: /handcraft|handmade|artisan|tribal/i },
+  { key: 'craft', label: 'handcrafted item', plural: 'handcrafted items', re: /craft|artisan/i },
 ];
 
 export function detectProductType(product) {
@@ -157,11 +170,11 @@ export function buildProductTitle(product) {
   const override = String(product?.seo_title || '').trim();
   if (override) return override;
 
-  const name = cleanProductName(product?.name) || 'Chair';
+  const name = cleanProductName(product?.name) || 'Handcrafted piece';
   const candidates = [
-    `${name} – Best Price in Vasai Virar | ${BRAND}`,
-    `${name} – Best Price | ${BRAND}`,
-    `${name} | ${BRAND}`,
+    `${name} – Bonda Beadwork | ${BRAND_SHORT}`,
+    `${name} – Handcrafted in Odisha | ${BRAND_SHORT}`,
+    `${name} | ${BRAND_SHORT}`,
     name,
   ];
   return candidates.find((c) => c.length <= TITLE_MAX) || truncate(name, TITLE_MAX);
@@ -202,10 +215,10 @@ export function buildProductDescription(product, defs = []) {
   const override = String(product?.seo_description || '').trim();
   if (override) return truncate(override, DESCRIPTION_MAX);
 
-  const name = cleanProductName(product?.name) || 'this chair';
+  const name = cleanProductName(product?.name) || 'this handcrafted piece';
   const { low } = getPriceRange(product);
   const price = formatInr(low);
-  const lead = `Buy ${name} online${price ? ` at ${price}` : ''} from ${BRAND} – affordable chairs delivered in Vasai Virar.`;
+  const lead = `Buy ${name} online${price ? ` at ${price}` : ''} from ${COLLECTIVE_NAME} by ${BRAND_SHORT} – authentic Bonda tribal beadwork shipped across India.`;
 
   const highlightKeys = ['color', 'material', 'design', 'finish', 'size', 'weight'];
   const highlightValues = highlightKeys
@@ -239,12 +252,19 @@ export function buildProductKeywords(product) {
       type.plural,
       `${type.label} price`,
       `buy ${type.label} online`,
-      `${type.plural} in Vasai Virar`
+      `${type.plural} Odisha`,
+      `Bonda ${type.label}`,
     );
     if (color) words.push(`${color.toLowerCase()} ${type.label}`);
   }
   if (product?.category) words.push(product.category);
-  words.push('chairs in Vasai Virar', 'affordable chairs', BRAND);
+  words.push(
+    'Bonda beadwork',
+    'tribal handicrafts Odisha',
+    'Malkangiri handicrafts',
+    BRAND_SHORT,
+    COLLECTIVE_NAME
+  );
   return [...new Set(words.filter(Boolean))];
 }
 
@@ -391,13 +411,14 @@ export function buildBreadcrumbJsonLd(items) {
 export function buildOrganizationJsonLd() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'FurnitureStore',
+    '@type': ['Store', 'OnlineStore'],
     '@id': `${SITE_URL}/#organization`,
     name: BRAND,
-    description: HOME_DESCRIPTION,
+    alternateName: [COLLECTIVE_NAME, BRAND_SHORT],
+    description: HOME_DESCRIPTION_LONG,
     url: SITE_URL,
     logo: absoluteUrl('/icon.png'),
-    image: ASSETS.ogImage,
+    image: defaultOgImageUrl,
     ...(SOCIAL_LINKS.length ? { sameAs: SOCIAL_LINKS } : {}),
     email: CONTACT.email,
     telephone: CONTACT.phoneIntl,
@@ -410,15 +431,15 @@ export function buildOrganizationJsonLd() {
       postalCode: CONTACT.postalCode,
       addressCountry: 'IN',
     },
-    taxID: CONTACT.gstin,
-    areaServed: SERVICE_AREAS.map((name) => ({ '@type': 'City', name })),
+    ...(CONTACT.gstin ? { taxID: CONTACT.gstin } : {}),
+    areaServed: SERVICE_AREAS.map((name) => ({ '@type': 'AdministrativeArea', name })),
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
       telephone: CONTACT.phoneIntl,
       email: CONTACT.email,
       areaServed: 'IN',
-      availableLanguage: ['en', 'hi', 'mr'],
+      availableLanguage: ['en', 'hi', 'or'],
     },
   };
 }
@@ -439,16 +460,16 @@ export function buildCategorySeo(category) {
   const name = String(category?.name || '').trim();
   const autoTitle =
     [
-      `${name} – Buy at Best Price in Vasai Virar | ${BRAND}`,
-      `${name} at Affordable Prices | ${BRAND}`,
-      `${name} | ${BRAND}`,
+      `${name} – Bonda Handicrafts | ${BRAND_SHORT}`,
+      `${name} – Shop Online | ${BRAND_SHORT}`,
+      `${name} | ${BRAND_SHORT}`,
     ].find((c) => c.length <= TITLE_MAX) || name;
   const title = String(category?.seo_title || '').trim() || autoTitle;
 
   const intro = stripHtml(category?.description);
   const parts = [
     intro ? (/[.!?]$/.test(intro) ? intro : `${intro}.`) : '',
-    `Shop ${name.toLowerCase()} at affordable prices from ${BRAND}, delivered across Vasai, Virar & Nalasopara.`,
+    `Shop ${name.toLowerCase()} from ${COLLECTIVE_NAME} – handcrafted in Malkangiri, Odisha, delivered across India.`,
     'Secure checkout & cash on delivery.',
   ];
   let autoDescription = '';

@@ -1,9 +1,9 @@
-import { BRAND, HOME_DESCRIPTION } from '@/lib/seo';
+import { BRAND, BRAND_SHORT, HOME_DESCRIPTION } from '@/lib/seo';
 
 export default function manifest() {
   return {
     name: BRAND,
-    short_name: BRAND,
+    short_name: BRAND_SHORT,
     description: HOME_DESCRIPTION,
     start_url: '/',
     display: 'standalone',
