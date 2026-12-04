@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run on EC2 after git pull (also called from GitHub Actions). Requires .env.production on server.
+# Run on EC2 after git pull (also called from GitHub Actions). Requires .env on server.
 set -euo pipefail
 
 APP_DIR="${AMAKUND_FRONTEND_DIR:-/srv/amakund/amakund-frontend}"
@@ -8,8 +8,8 @@ cd "$APP_DIR"
 git fetch origin main
 git reset --hard origin/main
 
-if [[ ! -f .env.production ]]; then
-  echo "Missing .env.production — copy from .env.production.example once on the server." >&2
+if [[ ! -f .env ]]; then
+  echo "Missing .env — copy from .env.example once on the server." >&2
   exit 1
 fi
 

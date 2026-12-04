@@ -1,6 +1,5 @@
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
-import { fontSans, fontVariables } from '@/lib/fonts';
 import Providers from '@/components/Providers';
 import JsonLd from '@/components/Seo/JsonLd';
 import {
@@ -13,6 +12,9 @@ import {
   buildOrganizationJsonLd,
   buildWebsiteJsonLd,
 } from '@/lib/seo';
+
+const GOOGLE_FONTS =
+  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -60,8 +62,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" className={fontVariables}>
-      <body className={fontSans.className}>
+    <html lang="en-IN">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link href={GOOGLE_FONTS} rel="stylesheet" />
+      </head>
+      <body>
         <JsonLd data={[buildOrganizationJsonLd(), buildWebsiteJsonLd()]} />
         <Providers>
           <Toaster position="top-right" />

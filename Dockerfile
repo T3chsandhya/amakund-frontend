@@ -10,9 +10,9 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-ARG NEXT_PUBLIC_API_URL=https://api.beadworks.khulega.online
-ARG NEXT_PUBLIC_API_BASE=https://api.beadworks.khulega.online/api/v1
-ARG NEXT_PUBLIC_SITE_URL=https://beadworks.khulega.online
+ARG NEXT_PUBLIC_API_URL=https://api.beadworks.milega.online
+ARG NEXT_PUBLIC_API_BASE=https://api.beadworks.milega.online/api/v1
+ARG NEXT_PUBLIC_SITE_URL=https://beadworks.milega.online
 ARG NEXT_PUBLIC_SITE_NAME=Amakund Producer Company Limited
 
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
