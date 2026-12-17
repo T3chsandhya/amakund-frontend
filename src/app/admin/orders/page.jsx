@@ -13,6 +13,7 @@ import {
   ORDER_STATUS_META,
 } from '@/lib/orderDisplay';
 import DelhiveryShipping from './DelhiveryShipping';
+import ShiprocketShipping from './ShiprocketShipping';
 import productStyles from '../products/products.module.css';
 import styles from './orders.module.css';
 
@@ -118,9 +119,32 @@ export default function AdminOrdersPage() {
 
   const handleShipmentChange = useCallback((orderId, shipment) => {
     setOrders((prev) =>
-      prev.map((o) => (o.order_id === orderId ? { ...o, shipment } : o))
+      prev.map((o) =>
+        o.order_id === orderId
+          ? {
+              ...o,
+              shipment,
+              ...(shipment?.status === 'sent_to_shiprocket' ||
+              shipment?.status === 'awb_assigned'
+                ? { order_status: o.order_status === 'pending' ? 'processing' : o.order_status }
+                : {}),
+            }
+          : o
+      )
     );
-    setSelected((prev) => (prev?.order_id === orderId ? { ...prev, shipment } : prev));
+    setSelected((prev) => {
+      if (prev?.order_id !== orderId) return prev;
+      const next = { ...prev, shipment };
+      if (
+        shipment?.status === 'sent_to_shiprocket' ||
+        shipment?.status === 'awb_assigned'
+      ) {
+        if ((next.order_status || '').toLowerCase() === 'pending') {
+          next.order_status = 'processing';
+        }
+      }
+      return next;
+    });
   }, []);
 
   const handleStatusChange = async (orderId, nextStatus) => {
@@ -223,11 +247,18 @@ export default function AdminOrdersPage() {
                       <StatusBadge status={order.order_status} />
                     </td>
                     <td className={productStyles.td}>
-                      <DelhiveryShipping
-                        order={order}
-                        onShipmentChange={handleShipmentChange}
-                        compact
-                      />
+                      <div className={styles.shippingCell}>
+                        <ShiprocketShipping
+                          order={order}
+                          onShipmentChange={handleShipmentChange}
+                          compact
+                        />
+                        <DelhiveryShipping
+                          order={order}
+                          onShipmentChange={handleShipmentChange}
+                          compact
+                        />
+                      </div>
                     </td>
                     <td className={productStyles.td}>{formatDate(order.created_at)}</td>
                   </tr>
@@ -299,6 +330,11 @@ export default function AdminOrdersPage() {
                   </div>
                 </div>
               </div>
+
+              <h4 className={styles.detailLabel} style={{ marginTop: 20 }}>
+                Shipping · Shiprocket
+              </h4>
+              <ShiprocketShipping order={selected} onShipmentChange={handleShipmentChange} />
 
               <h4 className={styles.detailLabel} style={{ marginTop: 20 }}>
                 Shipping · Delhivery One

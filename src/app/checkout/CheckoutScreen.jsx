@@ -83,6 +83,7 @@ export default function CheckoutScreen() {
   const [authChecked, setAuthChecked] = useState(false);
   const [step, setStep] = useState(1);
   const [pincodeLookupLoading, setPincodeLookupLoading] = useState(false);
+  const [pincodeManualEntry, setPincodeManualEntry] = useState(false);
 
   const CHECKOUT_STEPS = [
     { num: 1, label: 'Contact' },
@@ -283,19 +284,33 @@ export default function CheckoutScreen() {
 
     let cancelled = false;
     setPincodeLookupLoading(true);
+    setPincodeManualEntry(false);
     shippingService
       .lookupPincode(pin)
       .then((details) => {
         if (cancelled || !details) return;
+        const city = (details.city || '').trim();
+        const state = (details.state || '').trim();
+        if (!city || !state) {
+          setPincodeManualEntry(true);
+          if (step === 2) {
+            toast('Enter city and select state manually.', { icon: 'ℹ️' });
+          }
+          return;
+        }
+        setPincodeManualEntry(false);
         setForm((prev) => ({
           ...prev,
-          city: details.city || prev.city,
-          state: details.state || prev.state,
+          city,
+          state,
         }));
       })
       .catch(() => {
-        if (!cancelled && step === 2) {
-          toast.error('Could not find city/state for this pincode');
+        if (!cancelled) {
+          setPincodeManualEntry(true);
+          if (step === 2) {
+            toast('Could not auto-fill city/state — please enter them below.', { icon: 'ℹ️' });
+          }
         }
       })
       .finally(() => {
@@ -335,7 +350,7 @@ export default function CheckoutScreen() {
       return false;
     }
     if (!form.city.trim() || !form.state.trim()) {
-      toast.error('Enter a valid pincode to load city and state');
+      toast.error('Enter city and select state');
       return false;
     }
     return true;
@@ -596,7 +611,8 @@ export default function CheckoutScreen() {
                 <section className={styles.card}>
                   <h2 className={styles.cardTitle}>Step 2 — Delivery pincode</h2>
                   <p className={styles.stepHint}>
-                    Enter your pincode. City and state will be filled automatically.
+                    Enter your pincode. City and state fill automatically when possible; otherwise
+                    enter city and choose state below.
                   </p>
                   <div className={styles.formGrid}>
                     <div className={`${styles.field} ${styles.fullWidth}`}>
@@ -608,9 +624,10 @@ export default function CheckoutScreen() {
                         className={styles.input}
                         inputMode="numeric"
                         value={form.pincode}
-                        onChange={(e) =>
-                          updateField('pincode', digitsOnly(e.target.value).slice(0, 6))
-                        }
+                        onChange={(e) => {
+                          updateField('pincode', digitsOnly(e.target.value).slice(0, 6));
+                          setPincodeManualEntry(false);
+                        }}
                         placeholder="6-digit pincode"
                         autoFocus
                       />
@@ -621,25 +638,43 @@ export default function CheckoutScreen() {
                       </label>
                       <input
                         id="co-city-step2"
-                        className={`${styles.input} ${styles.inputReadonly}`}
+                        className={`${styles.input} ${
+                          pincodeManualEntry || pincodeLookupLoading ? '' : styles.inputReadonly
+                        }`}
                         value={pincodeLookupLoading ? 'Looking up…' : form.city}
-                        readOnly
-                        tabIndex={-1}
-                        aria-readonly="true"
+                        readOnly={!pincodeManualEntry && !pincodeLookupLoading}
+                        onChange={(e) => updateField('city', e.target.value)}
+                        placeholder={pincodeManualEntry ? 'City / district' : ''}
                       />
                     </div>
                     <div className={styles.field}>
                       <label className={styles.label} htmlFor="co-state-step2">
                         State
                       </label>
-                      <input
-                        id="co-state-step2"
-                        className={`${styles.input} ${styles.inputReadonly}`}
-                        value={pincodeLookupLoading ? '…' : form.state}
-                        readOnly
-                        tabIndex={-1}
-                        aria-readonly="true"
-                      />
+                      {pincodeManualEntry ? (
+                        <select
+                          id="co-state-step2"
+                          className={styles.input}
+                          value={form.state}
+                          onChange={(e) => updateField('state', e.target.value)}
+                        >
+                          <option value="">Select state</option>
+                          {INDIAN_STATES.map((st) => (
+                            <option key={st} value={st}>
+                              {st}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        <input
+                          id="co-state-step2"
+                          className={`${styles.input} ${styles.inputReadonly}`}
+                          value={pincodeLookupLoading ? '…' : form.state}
+                          readOnly
+                          tabIndex={-1}
+                          aria-readonly="true"
+                        />
+                      )}
                     </div>
                   </div>
                   <div className={styles.stepActions}>

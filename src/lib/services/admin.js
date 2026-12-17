@@ -113,6 +113,22 @@ export const adminService = {
     return apiClient.post(`/admin/orders/${orderId}/delhivery/track`, null, { timeout: 60000 });
   },
 
+  async sendOrderToShiprocket(orderId) {
+    return apiClient.post(`/admin/orders/${orderId}/shiprocket`, null, { timeout: 60000 });
+  },
+
+  async getShiprocketLabel(orderId) {
+    return apiClient.get(`/admin/orders/${orderId}/shiprocket/label`, { timeout: 100000 });
+  },
+
+  async getShiprocketManifest(orderId) {
+    return apiClient.get(`/admin/orders/${orderId}/shiprocket/manifest`, { timeout: 100000 });
+  },
+
+  async getShiprocketInvoice(orderId) {
+    return apiClient.get(`/admin/orders/${orderId}/shiprocket/invoice`, { timeout: 100000 });
+  },
+
   async getAdminPayments(params = {}) {
     return apiClient.get('/admin/payments', { params });
   },
